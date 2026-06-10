@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Survivor Student Guide</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- Vista: listado de restaurantes -->
+  <div id="view-home">
+    <header class="header">
+      <div class="header-inner">
+        <button class="header-brand header-brand-link" id="brand-home-1">
+          <span class="header-icon">🍜</span>
+          <div>
+            <h1 class="header-title">Survivor Student Guide</h1>
+            <p class="header-subtitle">Directorio gastronómico universitario</p>
+          </div>
+        </button>
+        <button class="btn btn-outline" id="btn-add-restaurant">
+          + Agregar restaurante
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Filtros de precio -->
+      <section class="filters-section">
+        <p class="filters-label">Filtrar por precio:</p>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-precio="">Todos</button>
+          <button class="filter-btn" data-precio="$">$ Económico</button>
+          <button class="filter-btn" data-precio="$$">$$ Moderado</button>
+          <button class="filter-btn" data-precio="$$$">$$$ Premium</button>
+        </div>
+      </section>
+
+      <!-- Mapa de restaurantes -->
+      <section class="map-section">
+        <h2 class="section-title">🗺️ Mapa de restaurantes cerca del campus</h2>
+        <div id="map" class="map-container"></div>
+        <p class="map-caption">
+          <span class="map-legend-item"><span class="map-legend-dot map-legend-campus"></span> Campus La Salle Bajío Campestre</span>
+          <span class="map-legend-item"><span class="map-legend-dot map-legend-restaurant"></span> Restaurantes</span>
+        </p>
+      </section>
+
+      <!-- Estado de carga / error -->
+      <div id="home-status" class="status-message hidden"></div>
+
+      <!-- Grid de restaurantes -->
+      <section id="restaurants-grid" class="restaurants-grid"></section>
+    </main>
+  </div>
+
+  <!-- Vista: detalle del restaurante -->
+  <div id="view-detail" class="hidden">
+    <header class="header">
+      <div class="header-inner">
+        <button class="btn btn-back" id="btn-back">
+          ← Volver
+        </button>
+        <button class="header-brand header-brand-link" id="brand-home-2">
+          <span class="header-icon">🍜</span>
+          <h1 class="header-title">Survivor Student Guide</h1>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="detail-status" class="status-message hidden"></div>
+      <div id="restaurant-detail"></div>
+    </main>
+  </div>
+
+  <!-- Modal: agregar restaurante -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Agregar restaurante</h2>
+        <button class="modal-close" id="btn-modal-close">&times;</button>
+      </div>
+      <form id="form-restaurant" class="modal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="inp-nombre">Nombre *</label>
+            <input class="form-input" id="inp-nombre" type="text" placeholder="Ej: Tacos El Güero" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inp-tipo">Tipo de comida *</label>
+            <input class="form-input" id="inp-tipo" type="text" placeholder="Ej: Mexicana" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="inp-precio">Precio *</label>
+            <select class="form-input" id="inp-precio" required>
+              <option value="">-- Selecciona --</option>
+              <option value="$">$ Económico</option>
+              <option value="$$">$$ Moderado</option>
+              <option value="$$$">$$$ Premium</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inp-distancia">Distancia (km) *</label>
+            <input class="form-input" id="inp-distancia" type="number" step="0.1" min="0" placeholder="Ej: 0.5" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inp-horario">Horario de atención *</label>
+          <input class="form-input" id="inp-horario" type="text" placeholder="Ej: Lun-Sáb 8:00 - 20:00" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="inp-lat">Latitud *</label>
+            <input class="form-input" id="inp-lat" type="number" step="any" placeholder="Ej: 21.1236" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inp-lng">Longitud *</label>
+            <input class="form-input" id="inp-lng" type="number" step="any" placeholder="Ej: -101.6870" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inp-imagen">URL de imagen *</label>
+          <input class="form-input" id="inp-imagen" type="url" placeholder="https://..." required />
+        </div>
+        <div id="form-restaurant-error" class="form-error hidden"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btn-cancel-restaurant">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-restaurant">Guardar restaurante</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
