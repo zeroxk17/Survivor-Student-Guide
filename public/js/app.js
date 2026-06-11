@@ -53,6 +53,26 @@ L.marker([CAMPUS_COORDS.lat, CAMPUS_COORDS.lng], { icon: campusIcon })
   .addTo(map)
   .bindPopup('<div class="map-popup-title">🏫 La Salle Bajío Campestre</div>');
 
+// Botón para recentrar el mapa en el campus
+const RecenterControl = L.Control.extend({
+  options: { position: 'topleft' },
+  onAdd: function (mapInstance) {
+    const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control map-recenter-control');
+    const button = L.DomUtil.create('a', 'map-recenter-btn', container);
+    button.innerHTML = '🎯';
+    button.href = '#';
+    button.title = 'Centrar mapa en el campus';
+    L.DomEvent.on(button, 'click', (e) => {
+      L.DomEvent.preventDefault(e);
+      L.DomEvent.stopPropagation(e);
+      mapInstance.setView([CAMPUS_COORDS.lat, CAMPUS_COORDS.lng], 14);
+    });
+    return container;
+  },
+});
+
+map.addControl(new RecenterControl());
+
 let restaurantMarkers = L.layerGroup().addTo(map);
 
 function renderMapMarkers(list) {
@@ -68,6 +88,7 @@ function renderMapMarkers(list) {
     popupEl.innerHTML = `
       <div class="map-popup-title">${escHtml(r.nombre)}</div>
       <div>${escHtml(r.tipo_comida)} · ${escHtml(r.precio)} · 📍 ${r.distancia} km</div>
+      <div class="map-popup-hours">🕐 ${escHtml(r.horario_atencion)}</div>
       <a href="#" class="map-popup-link">Ver detalles →</a>`;
     popupEl.querySelector('.map-popup-link').addEventListener('click', (e) => {
       e.preventDefault();
@@ -156,14 +177,16 @@ function cardHTML(r) {
 
   return `
     <article class="restaurant-card" data-id="${r._id}" role="button" tabindex="0" aria-label="Ver ${escHtml(r.nombre)}">
-      ${imgSection}
-      ${placeholder}
+      <div class="card-img-wrap">
+        ${imgSection}
+        ${placeholder}
+        <span class="badge-price ${priceClass}">${escHtml(r.precio)}</span>
+        <span class="card-type-chip">${escHtml(r.tipo_comida)}</span>
+      </div>
       <div class="card-body">
         <div class="card-header">
           <h2 class="card-name">${escHtml(r.nombre)}</h2>
-          <span class="badge-price ${priceClass}">${escHtml(r.precio)}</span>
         </div>
-        <p class="card-type">${escHtml(r.tipo_comida)}</p>
         <div class="card-meta">
           <span class="card-meta-item">📍 ${r.distancia} km</span>
           <span class="card-meta-item">🕐 ${escHtml(r.horario_atencion)}</span>

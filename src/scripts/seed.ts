@@ -34,7 +34,7 @@ const seedData = async () => {
           tipo_comida: 'Mexicana',
           coordenadas: { lat: 19.4326, lng: -99.1332 },
           horario_atencion: 'Lun-Sáb 12:00 - 23:00',
-          imagen_restaurante: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38',
+          imagen_restaurante: 'https://i.ibb.co/b57gpvrJ/Whats-App-Image-2026-06-09-at-7-03-47-PM-1.jpg',
           menu: [
             { platillo: 'Taco al Pastor', precio_platillo: 15, descripcion: 'Taco clásico con piña y cilantro' },
             { platillo: 'Gringa de Pastor', precio_platillo: 45, descripcion: 'Tortilla de harina con queso y carne al pastor' }
@@ -47,7 +47,7 @@ const seedData = async () => {
           tipo_comida: 'Italiana',
           coordenadas: { lat: 19.4400, lng: -99.1400 },
           horario_atencion: 'Lun-Dom 13:00 - 22:00',
-          imagen_restaurante: 'https://images.unsplash.com/photo-1513104890138-7c749659a591',
+          imagen_restaurante: 'https://i.ibb.co/Fq0K86M1/Whats-App-Image-2026-06-09-at-6-49-08-PM.jpg',
           menu: [
             { platillo: 'Pizza Margarita Familiar', precio_platillo: 180, descripcion: 'Queso mozzarella, tomate y albahaca' },
             { platillo: 'Espagueti a la Boloñesa', precio_platillo: 95, descripcion: 'Pasta clásica con salsa de carne' }
@@ -60,7 +60,7 @@ const seedData = async () => {
           tipo_comida: 'Fusión / Gourmet',
           coordenadas: { lat: 19.4200, lng: -99.1200 },
           horario_atencion: 'Mar-Dom 14:00 - 23:00',
-          imagen_restaurante: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4',
+          imagen_restaurante: 'https://i.ibb.co/Fkt2KyRJ/Whats-App-Image-2026-06-09-at-6-49-08-PM-1.jpg',
           menu: [
             { platillo: 'Salmón Grillado', precio_platillo: 280, descripcion: 'Salmón con ensalada de quinoa' },
             { platillo: 'Copa de Vino Tinto', precio_platillo: 85, descripcion: 'Vino de la casa' }
